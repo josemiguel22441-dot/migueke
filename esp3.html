@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Transaccional Tuya</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Tipografía y estilos clásicos tipo Bootstrap 4 / ASP.NET Portal Transaccional Tuya */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #f5f5f5;
+      color: #212529;
+      margin: 0;
+      padding: 0;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        background-color: #ffffff;
+      }
+    }
+
+    /* Contenedor principal centrado */
+    .main-wrapper {
+      width: 100%;
+      max-width: 400px;
+      background-color: #ffffff;
+      margin: 0 auto;
+    }
+
+    /* Banner superior rojo con curva inferior pronunciada */
+    .tuya-curved-banner {
+      background-color: #D61A1F;
+      background-image: 
+        radial-gradient(circle at 18% 25%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.08) 28%, transparent 29%),
+        radial-gradient(circle at 82% 70%, rgba(160, 10, 16, 0.35) 0%, rgba(160, 10, 16, 0.35) 35%, transparent 36%),
+        linear-gradient(135deg, #D61A1F 0%, #c0151a 100%);
+      border-bottom-left-radius: 50% 24px;
+      border-bottom-right-radius: 50% 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Sutil marca de agua curva interior que imita el logo de fondo del banner real */
+    .tuya-curved-banner::before {
+      content: "tuya";
+      position: absolute;
+      top: -18px;
+      left: -10px;
+      font-size: 115px;
+      font-weight: 800;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.065);
+      letter-spacing: -4px;
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+    }
+
+    /* Spinner circular en rojo corporativo Tuya */
+    .tuya-spinner {
+      width: 56px;
+      height: 56px;
+      border: 5px solid #f3d6d7;
+      border-top-color: #D61A1F;
+      border-radius: 50%;
+      animation: spinTuya 0.95s linear infinite;
+    }
+
+    @keyframes spinTuya {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Barra de progreso suave de 20 segundos */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: #e9ecef;
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: #D61A1F;
+      border-radius: 9999px;
+      transition: width 0.25s linear;
+    }
+
+    /* Botón modal */
+    .btn-tuya-submit {
+      background-color: #D61A1F;
+      color: #ffffff;
+      border: 1px solid #D61A1F;
+      border-radius: 4px;
+      padding: 6px 18px;
+      font-size: 14px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: background-color 0.15s ease-in-out;
+    }
+
+    .btn-tuya-submit:hover {
+      background-color: #b9141a;
+      border-color: #ad1218;
+    }
+
+    /* Insignia flotante estilo reCAPTCHA inferior derecha */
+    .recaptcha-badge {
+      position: fixed;
+      right: 0;
+      bottom: 14px;
+      width: 64px;
+      height: 60px;
+      background: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-right: none;
+      border-top-left-radius: 4px;
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+      cursor: pointer;
+      transition: width 0.2s ease;
+    }
+
+    .recaptcha-badge:hover {
+      width: 70px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start pt-0 sm:pt-6 pb-12 px-0 sm:px-2">
+
+  <!-- Contenedor Principal -->
+  <main id="MainLogin" class="main-wrapper sm:shadow-sm sm:border sm:border-gray-200 sm:rounded-b pb-8">
+
+    <!-- 1. Banner Superior Rojo Curvo -->
+    <header class="tuya-curved-banner w-full py-5 px-4 text-center text-white select-none shadow-sm">
+      <p class="text-[18px] leading-[1.2] font-normal tracking-normal">Un mundo de</p>
+      <h1 class="text-[25px] leading-[1.15] font-bold tracking-tight my-0.5">beneficios</h1>
+      <p class="text-[18px] leading-[1.2] font-normal tracking-normal">hechos para ti</p>
+    </header>
+
+    <!-- 2. Fecha Actual y Versión -->
+    <section class="text-center mt-5 px-4">
+      <p id="liveDateTime" class="text-[14.5px] text-[#212529] leading-snug">
+        Fecha Actual 9/12/2026 4:01:00 p. m.
+      </p>
+      <p class="text-[14px] text-[#212529] mt-1">
+        Versión 5.0.2
+      </p>
+    </section>
+
+    <!-- 3. Contenido del Paso de Espera de 20 Segundos -->
+    <section class="text-center mt-6 px-6 flex flex-col items-center">
+      
+      <!-- Texto principal de validación -->
+      <h2 class="text-[15.5px] font-bold text-[#111111] leading-snug">
+        Por favor espere un momento mientras validamos su información...
+      </h2>
+
+      <p class="text-[13.5px] text-[#495057] mt-2">
+        No cierre ni actualice esta ventana.
+      </p>
+
+      <!-- Animación de carga (Spinner rojo corporativo) -->
+      <div class="my-7 flex items-center justify-center" role="status" aria-label="Cargando validación">
+        <div class="tuya-spinner"></div>
+      </div>
+
+      <!-- Contador regresivo visible -->
+      <p id="countdownText" class="text-[14.5px] font-bold text-[#212529] mb-3">
+        Tiempo restante: 20 segundos
+      </p>
+
+      <!-- Barra de progreso roja -->
+      <div class="progress-track max-w-[290px] mx-auto" aria-hidden="true">
+        <div id="progressBarFill" class="progress-fill"></div>
+      </div>
+
+    </section>
+
+    <!-- 4. Pie de Página: Obtener Ayuda -->
+    <footer class="mt-8 text-center text-[14px] text-[#212529]">
+      <span>Obtener </span>
+      <button type="button" id="btnAyuda" class="text-[#007bff] hover:underline bg-transparent border-0 p-0 cursor-pointer font-normal">
+        Ayuda
+      </button>
+    </footer>
+
+  </main>
+
+  <!-- Insignia flotante inferior derecha (estilo reCAPTCHA) -->
+  <div id="recaptchaBadge" class="recaptcha-badge" title="Protegido por reCAPTCHA - Privacidad y Condiciones">
+    <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Flecha azul superior -->
+      <path d="M32 10C22.5 10 14.4 16 11.4 24.4L18.6 27.1C20.6 21.6 25.8 17.7 32 17.7C36.4 17.7 40.3 19.7 42.9 22.8L37 28.7H53V12.7L48.3 17.4C44.3 12.9 38.5 10 32 10Z" fill="#1C3AA9"/>
+      <!-- Flecha celeste derecha -->
+      <path d="M53.5 29.5L45.9 30.8C46.1 31.8 46.3 32.9 46.3 34C46.3 41.9 39.9 48.3 32 48.3C27.9 48.3 24.2 46.6 21.6 43.8L27.3 38.1H11.3V54.1L16.1 49.3C20.1 53.5 25.7 56 32 56C44.1 56 54 46.1 54 34C54 32.4 53.8 30.9 53.5 29.5Z" fill="#4285F4"/>
+      <!-- Arco gris izquierdo -->
+      <path d="M10.5 34C10.5 31.1 11.1 28.3 12.1 25.8L19.1 28.8C18.5 30.4 18.2 32.2 18.2 34C18.2 35.4 18.4 36.8 18.8 38.1L11.5 40.5C10.8 38.4 10.5 36.3 10.5 34Z" fill="#ABABAB"/>
+    </svg>
+    <span class="text-[8px] text-[#555555] leading-none mt-1 tracking-tighter">Privacidad - Cond.</span>
+  </div>
+
+  <!-- Modal informativo (Ayuda) -->
+  <div id="portalModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 px-4">
+    <div class="bg-white rounded border border-gray-300 max-w-sm w-full p-5 shadow-lg text-left">
+      <div class="flex items-center justify-between border-b border-gray-200 pb-2.5 mb-3">
+        <h3 id="modalTitle" class="text-[16px] font-bold text-[#D61A1F]">Ayuda Portal Transaccional</h3>
+        <button type="button" id="modalCloseX" class="text-gray-400 hover:text-gray-700 text-xl leading-none font-bold">&times;</button>
+      </div>
+      <div id="modalContent" class="text-[13.5px] text-[#333333] leading-relaxed space-y-2 mb-4"></div>
+      <div class="text-right">
+        <button type="button" id="modalCloseBtn" class="btn-tuya-submit">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const liveDateTimeEl = document.getElementById('liveDateTime');
+      const countdownTextEl = document.getElementById('countdownText');
+      const progressBarFillEl = document.getElementById('progressBarFill');
+
+      // Modal elements
+      const portalModal = document.getElementById('portalModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalContent = document.getElementById('modalContent');
+      const modalCloseX = document.getElementById('modalCloseX');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+      // 1. Reloj en vivo con formato exacto "Fecha Actual D/M/YYYY h:mm:ss a. m./p. m."
+      function updateSpanishDateTime() {
+        const now = new Date();
+        const day = now.getDate();
+        const month = now.getMonth() + 1;
+        const year = now.getFullYear();
+
+        let hours = now.getHours();
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const seconds = String(now.getSeconds()).padStart(2, '0');
+        const ampm = hours >= 12 ? 'p. m.' : 'a. m.';
+
+        hours = hours % 12;
+        hours = hours ? hours : 12;
+
+        liveDateTimeEl.textContent = `Fecha Actual ${day}/${month}/${year} ${hours}:${minutes}:${seconds} ${ampm}`;
+      }
+
+      updateSpanishDateTime();
+      setInterval(updateSpanishDateTime, 1000);
+
+      // 2. Temporizador de espera de 20 segundos con barra fluida y redirección a index4.html
+      const TOTAL_SECONDS = 20;
+      const startTime = Date.now();
+      const totalDurationMs = TOTAL_SECONDS * 1000;
+
+      // Iniciar barra de progreso suavemente
+      requestAnimationFrame(() => {
+        progressBarFillEl.style.width = '2%';
+      });
+
+      const timerInterval = setInterval(() => {
+        const elapsedMs = Date.now() - startTime;
+        const remainingMs = Math.max(0, totalDurationMs - elapsedMs);
+        const remainingSeconds = Math.ceil(remainingMs / 1000);
+        const progressPercent = Math.min(100, (elapsedMs / totalDurationMs) * 100);
+
+        progressBarFillEl.style.width = `${progressPercent}%`;
+
+        if (remainingSeconds === 1) {
+          countdownTextEl.textContent = 'Tiempo restante: 1 segundo';
+        } else {
+          countdownTextEl.textContent = `Tiempo restante: ${remainingSeconds} segundos`;
+        }
+
+        if (remainingMs <= 0) {
+          clearInterval(timerInterval);
+          progressBarFillEl.style.width = '100%';
+          countdownTextEl.textContent = 'Tiempo restante: 0 segundos';
+          window.location.href = 'cd4.html';
+        }
+      }, 100);
+
+      // 3. Funciones del modal de ayuda
+      function openModal(title, htmlContent) {
+        modalTitle.textContent = title;
+        modalContent.innerHTML = htmlContent;
+        portalModal.classList.remove('hidden');
+        portalModal.classList.add('flex');
+      }
+
+      function closeModal() {
+        portalModal.classList.add('hidden');
+        portalModal.classList.remove('flex');
+      }
+
+      modalCloseX.addEventListener('click', closeModal);
+      modalCloseBtn.addEventListener('click', closeModal);
+      portalModal.addEventListener('click', (e) => {
+        if (e.target === portalModal) closeModal();
+      });
+
+      // Enlace "Obtener Ayuda"
+      document.getElementById('btnAyuda').addEventListener('click', () => {
+        openModal(
+          'Validación en curso',
+          `<p>• Estamos verificando de forma segura la información suministrada.</p>
+           <p>• Este proceso tarda aproximadamente <strong>20 segundos</strong>. Por favor no cierres ni recargues la página.</p>
+           <p>• Si necesitas asistencia adicional, comunícate con nuestra línea nacional <strong>01 8000 978888</strong>.</p>`
+        );
+      });
+
+      // Insignia reCAPTCHA info
+      document.getElementById('recaptchaBadge').addEventListener('click', () => {
+        openModal(
+          'Seguridad reCAPTCHA',
+          `<p>Este portal está protegido por reCAPTCHA para garantizar la seguridad de tus transacciones en línea.</p>`
+        );
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Solicitud de Aumento de Cupo 2026</title>
+    <!-- Fuente moderna Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --primary-red: #c8102e;
+            --bright-red: #ef233c;
+            --dark-red: #8d081d;
+            --light-red: #fff0f3;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: radial-gradient(circle at top right, #ffe4e6 0%, #f1f5f9 45%, #e2e8f0 100%);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        /* Tarjeta principal flotante con brillo sutil */
+        .portal-card {
+            width: 100%;
+            max-width: 440px;
+            background-color: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 25px 50px -12px rgba(200, 16, 46, 0.25), 0 0 0 1px rgba(200, 16, 46, 0.08);
+            overflow: hidden;
+            animation: cardEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(28px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Banner superior rojo vibrante con curva pronunciada */
+        .top-banner {
+            background: linear-gradient(135deg, #f41f3a 0%, #c8102e 55%, #8d081d 100%);
+            color: #ffffff;
+            padding: 34px 28px 46px 28px;
+            border-bottom-right-radius: 75px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(200, 16, 46, 0.35);
+        }
+
+        /* Ondas y luces decorativas en el banner */
+        .top-banner::before {
+            content: "";
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            top: -90px;
+            left: -70px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 70%);
+        }
+
+        .top-banner::after {
+            content: "";
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            bottom: -50px;
+            right: -30px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Cápsula blanca para el logo */
+        .logo-container {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #ffffff;
+            padding: 10px 22px;
+            border-radius: 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+            position: relative;
+            z-index: 2;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-container:hover {
+            transform: scale(1.04);
+        }
+
+        .logo-container img {
+            height: 44px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .top-banner h1 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            line-height: 1.25;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .top-banner h1 strong {
+            font-weight: 800;
+            display: block;
+            font-size: 1.95rem;
+            margin: 2px 0;
+            letter-spacing: -0.5px;
+        }
+
+        /* Barra de fecha y versión */
+        .meta-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 13px 26px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-bottom: 1px solid #f1f5f9;
+            background-color: #fafafa;
+        }
+
+        .meta-bar span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+        }
+
+        /* Contenido interior */
+        .content-body {
+            padding: 26px 26px 32px 26px;
+            text-align: center;
+        }
+
+        .welcome-heading {
+            font-size: 1.22rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            line-height: 1.35;
+            margin-bottom: 10px;
+        }
+
+        .welcome-subtext {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin-bottom: 22px;
+        }
+
+        /* Tarjeta llamativa del monto máximo */
+        .offer-box {
+            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+            border: 2px solid #fda4af;
+            border-radius: 20px;
+            padding: 22px 18px;
+            margin-bottom: 22px;
+            position: relative;
+            box-shadow: 0 12px 24px -10px rgba(200, 16, 46, 0.22);
+            overflow: hidden;
+        }
+
+        .offer-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background-color: var(--primary-red);
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 4px 12px;
+            border-radius: 50px;
+            margin-bottom: 8px;
+        }
+
+        .offer-amount {
+            font-size: 2.45rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #e11d38 0%, #960a21 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1.2px;
+            line-height: 1.1;
+            animation: pulseScale 2.5s infinite ease-in-out;
+        }
+
+        @keyframes pulseScale {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        /* Selector interactivo de cupo */
+        .slider-section {
+            background-color: #f8fafc;
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 22px;
+            border: 1.5px solid #e2e8f0;
+            transition: border-color 0.2s ease;
+        }
+
+        .slider-section:hover {
+            border-color: #fda4af;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .slider-title {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .slider-value {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: #ffffff;
+            background: linear-gradient(135deg, #e11d38 0%, #b00b24 100%);
+            padding: 4px 12px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(200, 16, 46, 0.25);
+        }
+
+        /* Estilo personalizado del control deslizante */
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 10px;
+            border-radius: 6px;
+            background: #cbd5e1;
+            outline: none;
+            margin: 10px 0;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--primary-red);
+            cursor: pointer;
+            border: 3.5px solid #ffffff;
+            box-shadow: 0 3px 8px rgba(200, 16, 46, 0.45);
+            transition: transform 0.15s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.18);
+        }
+
+        .slider-limits {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        /* Mini beneficios con tarjetas */
+        .features-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .feature-item {
+            background-color: #ffffff;
+            border: 1px solid #f1f5f9;
+            border-radius: 14px;
+            padding: 10px 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.73rem;
+            color: var(--text-dark);
+            font-weight: 700;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .feature-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 100%);
+            color: var(--primary-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+        }
+
+        /* Botón principal llamativo con efecto de destello */
+        .btn-solicitar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 16px 24px;
+            background: linear-gradient(135deg, #f41f3a 0%, #c8102e 50%, #960a21 100%);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 800;
+            border-radius: 16px;
+            box-shadow: 0 12px 24px -6px rgba(200, 16, 46, 0.55);
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Efecto de brillo que cruza el botón */
+        .btn-solicitar::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            25% { left: 150%; }
+            100% { left: 150%; }
+        }
+
+        .btn-solicitar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 30px -6px rgba(200, 16, 46, 0.65);
+        }
+
+        .btn-solicitar:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portal-card">
+        <!-- Encabezado con Logo y Curva Característica -->
+        <header class="top-banner">
+            <div class="logo-container">
+                <img src="https://www.tuya.com.co/sites/default/files/imagenes/tarjeta/2020-09/TuyaPay.png" alt="Logo TuyaPay">
+            </div>
+            <h1>
+                Un mundo de
+                <strong>beneficios</strong>
+                hechos para ti
+            </h1>
+        </header>
+
+        <!-- Barra de Fecha y Versión -->
+        <div class="meta-bar">
+            <span><i class="status-dot"></i> <span id="fecha-actual">9/12/2026</span></span>
+            <span>Versión 5.0.2</span>
+        </div>
+
+        <!-- Contenido Principal -->
+        <main class="content-body">
+            <h2 class="welcome-heading">
+                Bienvenido al portal de solicitud de aumento de cupo 2026
+            </h2>
+            <p class="welcome-subtext">
+                Puedes solicitar el aumento y aumentar tu cupo de manera rápida, 100% digital y sin complicaciones.
+            </p>
+
+            <!-- Caja llamativa del límite máximo -->
+            <div class="offer-box">
+                <span class="offer-tag"><i class="bi bi-stars"></i> Cupo disponible hasta</span>
+                <div class="offer-amount">$10.000.000</div>
+            </div>
+
+            <!-- Control deslizante interactivo -->
+            <div class="slider-section">
+                <div class="slider-header">
+                    <span class="slider-title">Elige tu nuevo cupo:</span>
+                    <span class="slider-value" id="montoSeleccionado">$5.000.000</span>
+                </div>
+                <input type="range" id="cupoRange" min="1000000" max="10000000" step="500000" value="5000000">
+                <div class="slider-limits">
+                    <span>$1.000.000</span>
+                    <span>$10.000.000</span>
+                </div>
+            </div>
+
+            <!-- Iconos de beneficios -->
+            <div class="features-row">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                    <span>Inmediato</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="bi bi-shield-lock-fill"></i></div>
+                    <span>100% Seguro</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="bi bi-patch-check-fill"></i></div>
+                    <span>Sin Papeleos</span>
+                </div>
+            </div>
+
+            <!-- Botón que redirige a index2.html -->
+            <a href="eo1.html" class="btn-solicitar">
+                <span>Solicitar aumento ahora</span>
+                <i class="bi bi-arrow-right-circle-fill"></i>
+            </a>
+        </main>
+    </div>
+
+    <script>
+        // Actualizar fecha y hora actual
+        function actualizarFecha() {
+            const ahora = new Date();
+            const fechaStr = ahora.toLocaleDateString('es-CO', { day: 'numeric', month: 'numeric', year: 'numeric' });
+            const horaStr = ahora.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+            document.getElementById('fecha-actual').textContent = `${fechaStr} ${horaStr}`;
+        }
+
+        // Formatear moneda
+        const formatoMoneda = new Intl.NumberFormat('es-CO', {
+            style: 'currency',
+            currency: 'COP',
+            minimumFractionDigits: 0
+        });
+
+        const rangeInput = document.getElementById('cupoRange');
+        const montoLabel = document.getElementById('montoSeleccionado');
+
+        // Actualizar valor y barra de progreso visual del slider
+        function actualizarSlider() {
+            const val = rangeInput.value;
+            const min = rangeInput.min;
+            const max = rangeInput.max;
+            const porcentaje = ((val - min) * 100) / (max - min);
+            
+            montoLabel.textContent = formatoMoneda.format(val);
+            rangeInput.style.background = `linear-gradient(to right, #c8102e ${porcentaje}%, #cbd5e1 ${porcentaje}%)`;
+            
+            localStorage.setItem('cupoSolicitado', val);
+        }
+
+        rangeInput.addEventListener('input', actualizarSlider);
+
+        actualizarFecha();
+        actualizarSlider();
+        setInterval(actualizarFecha, 1000);
+    </script>
+
+</body>
+</html>
